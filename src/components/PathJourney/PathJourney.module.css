@@ -1,0 +1,292 @@
+.container {
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+  padding: 100px 0;
+}
+
+/* Central Path Line */
+.pathLine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(-50%);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.pathProgress {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.5) 100%);
+  border-radius: 2px;
+  transform-origin: top;
+}
+
+/* Milestones Container */
+.milestones {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+  padding: 50px 0;
+}
+
+/* Individual Milestone */
+.milestone {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 200px;
+}
+
+.milestoneLeft {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding-right: calc(50% + 40px);
+}
+
+.milestoneRight {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  padding-left: calc(50% + 40px);
+}
+
+/* Node */
+.node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 0 0 4px var(--color-bg),
+    0 0 0 6px rgba(255, 255, 255, 0.3),
+    0 0 40px rgba(255, 255, 255, 0.3);
+  z-index: 3;
+  flex-shrink: 0;
+}
+
+.nodeIcon {
+  font-size: 2rem;
+  z-index: 2;
+}
+
+.nodeGlow {
+  position: absolute;
+  inset: -10px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.8;
+  }
+}
+
+/* Connector Line */
+.connector {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  width: 60px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+  z-index: 2;
+}
+
+.milestoneLeft .connector {
+  right: calc(50% + 35px);
+}
+
+.milestoneRight .connector {
+  left: calc(50% + 35px);
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+}
+
+/* Content Card */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: var(--space-6);
+  max-width: 380px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.year {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: #fff;
+}
+
+.month {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: var(--space-3);
+  line-height: 1.3;
+}
+
+.description {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* Progress Indicator - Fixed on right side */
+.progressContainer {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.progressBar {
+  width: 4px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.5));
+  border-radius: 2px;
+  transform-origin: top;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .container {
+    padding: 50px 20px;
+  }
+  
+  .milestones {
+    gap: 80px;
+  }
+  
+  .milestone {
+    flex-direction: column !important;
+    padding: 0 !important;
+    text-align: center;
+  }
+  
+  .pathLine {
+    left: 30px;
+  }
+  
+  .node {
+    left: 30px;
+    width: 60px;
+    height: 60px;
+  }
+  
+  .nodeIcon {
+    font-size: 1.75rem;
+  }
+  
+  .connector {
+    display: none;
+  }
+  
+  .card {
+    margin-left: 80px;
+    max-width: calc(100% - 80px);
+    text-align: left;
+  }
+  
+  .progressContainer {
+    right: 15px;
+  }
+  
+  .progressBar {
+    height: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .milestones {
+    gap: 60px;
+  }
+  
+  .card {
+    padding: var(--space-4);
+    margin-left: 70px;
+    max-width: calc(100% - 70px);
+  }
+  
+  .title {
+    font-size: var(--text-lg);
+  }
+  
+  .description {
+    font-size: var(--text-sm);
+  }
+  
+  .year {
+    font-size: var(--text-lg);
+  }
+  
+  .pathLine {
+    left: 25px;
+  }
+  
+  .node {
+    left: 25px;
+    width: 50px;
+    height: 50px;
+  }
+  
+  .nodeIcon {
+    font-size: 1.5rem;
+  }
+}
